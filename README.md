@@ -8,6 +8,15 @@ Automated pipeline to extract booth-wise polling data from Election Commission o
 - **Structured Audit Output:** Generates a formatted `.xlsx` workbook with a clean `Form20` results sheet and a row-by-row `Validation` diagnostic sheet.
 - **Clean Folder Routing:** Automatically reads source PDFs from `form20_ocr/input/` and writes Excel outputs and page caches to `form20_ocr/output/`.
 
+### How It Works
+- **Dual-Path Extraction:** Uses a fast **PyMuPDF** text parser for digital PDFs and automatically switches to batched **PaddleOCR-VL** vision-language OCR for scanned pages.
+- **Adaptive DPI Fallback:** Re-renders low-confidence or misaligned scanned pages at fallback DPI settings (e.g., `175` → `140` DPI) and caches page-level OCR outputs to speed up re-runs.
+- **2D Vote Reconciliation & Auto-Correction:** Verifies every polling booth row horizontally (Candidate Votes = Valid Votes; Valid + Rejected + NOTA = Total Votes) and vertically against printed page/EVM/Grand totals, automatically repairing single-digit OCR misreads and column shifts.
+- **Audit-Ready Excel Output:** Exports a two-sheet `.xlsx` workbook per PDF:
+  - **`Form20`**: Structured, booth-by-booth vote counts ready for downstream analysis.
+  - **`Validation`**: Row-level audit log flagging reconciled fixes, mismatches, and confidence status.
+- **Pipeline Versions:** Includes both `form20_to_excel_v1.py` (baseline extractor) and `form20_to_excel_v2.py` (optimized pipeline with 2D validation, auto-fix heuristics, and automatic `input/` → `output/` routing).
+
 ## Project Structure
 ```text
 election-booth-analysis/
