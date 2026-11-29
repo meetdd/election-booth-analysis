@@ -1,14 +1,17 @@
-﻿# Virtual environments
+﻿# Virtual environments & local IDE settings
 .venv/
 venv/
 venv_paddle/
 */venv/
+.vscode/
 
-# Python cache
+# Python & OCR caches
 __pycache__/
 *.py[cod]
-
-# OCR caches & generated outputs
 *_cache/
-**/output/
-**/input/*.pdf
+
+# Ignore data files in input/output, keep folders via .gitkeep
+form20_ocr/input/*
+!form20_ocr/input/.gitkeep
+form20_ocr/output/*
+!form20_ocr/output/.gitkeep
