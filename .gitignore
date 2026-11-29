@@ -1,8 +1,14 @@
-﻿.venv/
+﻿# Virtual environments
+.venv/
+venv/
+venv_paddle/
+*/venv/
+
+# Python cache
 __pycache__/
-*.pyc
-.env
-data/temp_pages/
-data/output_excel/
-data/db/
-data/input_pdfs/
+*.py[cod]
+
+# OCR caches & generated outputs
+*_cache/
+**/output/
+**/input/*.pdf
